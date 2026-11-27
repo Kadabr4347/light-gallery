@@ -15,7 +15,7 @@
 
 ## Быстрое подключение
 
-Возьмите файлы из архива `dist/light-gallery.zip` (внутри `light-gallery.min.css` и `light-gallery.min.js`) и положите рядом со своей страницей.
+Скачайте архив [light-gallery.zip](dist/light-gallery.zip) — внутри `light-gallery.min.css` и `light-gallery.min.js` — и положите файлы рядом со своей страницей.
 
 **1. Стили** (в `<head>`):
 
