@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Light Gallery — демо</title>
+  <link rel="stylesheet" href="light-gallery.css">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      margin: 0 auto;
+      max-width: 960px;
+      padding: 32px 16px 64px;
+      background: #f3f4f6;
+      color: #16181d;
+    }
+    h1 { font-size: 26px; margin: 0 0 8px; }
+    h2 { font-size: 18px; margin: 40px 0 14px; }
+    h3 { font-size: 15px; margin: 20px 0 8px; }
+    .demo-lead { color: #5b6270; margin: 0; }
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+    .lg-item { display: block; overflow: hidden; border-radius: 12px; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12); }
+    .lg-item img { display: block; width: 100%; height: 150px; object-fit: cover; transition: transform 0.35s ease; }
+    .lg-item:hover img { transform: scale(1.07); }
+    .demo-instructions { background: #fff; border-radius: 12px; padding: 8px 24px 20px; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); }
+    .demo-instructions pre { background: #14161c; color: #d7dbe4; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5; margin: 0; }
+    .demo-instructions code { font-family: Consolas, "Courier New", monospace; }
+    .demo-instructions ul { margin: 8px 0 0; padding-left: 20px; }
+    .demo-instructions li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <h1>Light Gallery</h1>
+  <p class="demo-lead">Лайтбокс-галерея на чистом JavaScript, без зависимостей. Клик по изображению открывает просмотр: листание стрелками по бокам, клавишами ← →, свайпом на тач-экране или мини-галереей внизу. Закрытие: Esc, крестик или клик по фону.</p>
+
+  <h2>1. Галерея внутри одного контейнера (data-gallery-container)</h2>
+  <div class="demo-grid" data-gallery-container>
+    <a href="img/1.jpg" class="lg-item" data-caption="Фото 1">
+      <img src="img/1.jpg" alt="Фото 1">
+    </a>
+    <a href="img/2.jpg" class="lg-item" data-caption="Фото 2">
+      <img src="img/2.jpg" alt="Фото 2">
+    </a>
+    <a href="img/3.jpg" class="lg-item" data-caption="Фото 3">
+      <img src="img/3.jpg" alt="Фото 3">
+    </a>
+  </div>
+
+  <h2>2. Галерея по значению атрибута (data-gallery="sea")</h2>
+  <p class="demo-lead">Изображения разбросаны по разным div, но объединены общим атрибутом.</p>
+  <div class="demo-grid">
+    <a href="img/4.jpg" class="lg-item" data-gallery="sea" data-caption="Фото 4">
+      <img src="img/4.jpg" alt="Фото 4">
+    </a>
+    <a href="img/5.jpg" class="lg-item" data-gallery="sea" data-caption="Фото 5">
+      <img src="img/5.jpg" alt="Фото 5">
+    </a>
+  </div>
+  <div class="demo-grid" style="margin-top: 14px;">
+    <a href="img/6.jpg" class="lg-item" data-gallery="sea" data-caption="Фото 6">
+      <img src="img/6.jpg" alt="Фото 6">
+    </a>
+    <a href="img/7.jpg" class="lg-item" data-gallery="sea" data-caption="Фото 7">
+      <img src="img/7.jpg" alt="Фото 7">
+    </a>
+  </div>
+
+  <h2>3. Одиночное изображение (класс lg-item, без группы)</h2>
+  <div class="demo-grid">
+    <a href="img/2.jpg" class="lg-item" data-caption="Одиночное фото">
+      <img src="img/2.jpg" alt="Одиночное фото">
+    </a>
+  </div>
+
+  <h2>Подключение на своей странице</h2>
+  <div class="demo-instructions">
+    <h3>1. Стили</h3>
+    <pre><code>&lt;link rel="stylesheet" href="light-gallery.min.css"&gt;</code></pre>
+
+    <h3>2. Разметка</h3>
+    <pre><code>&lt;!-- Вариант А: галерея внутри одного контейнера --&gt;
+&lt;div data-gallery-container&gt;
+  &lt;a href="img/1.jpg" class="lg-item" data-caption="Подпись"&gt;
+    &lt;img src="img/1-thumb.jpg" alt="Подпись"&gt;
+  &lt;/a&gt;
+  &lt;a href="img/2.jpg" class="lg-item"&gt;
+    &lt;img src="img/2-thumb.jpg" alt="Фото 2"&gt;
+  &lt;/a&gt;
+&lt;/div&gt;
+
+&lt;!-- Вариант Б: объединение по атрибуту (можно в разных div) --&gt;
+&lt;a href="img/3.jpg" data-gallery="nature" class="lg-item"&gt;&lt;img src="img/3-thumb.jpg" alt=""&gt;&lt;/a&gt;
+&lt;a href="img/4.jpg" data-gallery="nature" class="lg-item"&gt;&lt;img src="img/4-thumb.jpg" alt=""&gt;&lt;/a&gt;
+
+&lt;!-- Вариант В: одиночное изображение (просто класс lg-item) --&gt;
+&lt;a href="img/5.jpg" class="lg-item"&gt;&lt;img src="img/5-thumb.jpg" alt=""&gt;&lt;/a&gt;</code></pre>
+
+    <h3>3. Скрипт и инициализация</h3>
+    <pre><code>&lt;script src="light-gallery.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  document.addEventListener('DOMContentLoaded', function () {
+    LightGallery.init();
+  });
+&lt;/script&gt;</code></pre>
+
+    <h3>4. Управление</h3>
+    <ul>
+      <li>Листание: стрелки по бокам, клавиши ← →, свайп, клик по превью в мини-галерее</li>
+      <li>Закрытие: Esc, крестик, клик по фону</li>
+      <li>Для динамически добавленного контента повторно вызовите <code>LightGallery.init()</code></li>
+    </ul>
+  </div>
+
+  <script src="light-gallery.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      LightGallery.init();
+    });
+  </script>
+</body>
+</html>
