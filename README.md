@@ -91,8 +91,8 @@ gallery/
 ├── index.html           Демо-страница с инструкцией по подключению
 ├── light-gallery.js     Исходник библиотеки
 ├── light-gallery.css    Исходник стилей
-├── build.ps1            Скрипт сборки (проверка, минификация, архив)
-├── build.cmd            Запуск сборки двойным кликом (Windows)
+├── build.js             Универсальный сборщик на Node.js (Windows/Linux/macOS)
+├── package.json         Описание проекта, npm-скрипт build и зависимости сборки
 ├── dist/
 │   ├── light-gallery.zip       Архив с минифицированными файлами для подключения
 │   ├── light-gallery.min.js    Минифицированный JS
@@ -103,27 +103,38 @@ gallery/
 
 ## Пересборка проекта
 
-Сборка выполняется скриптом `build.ps1`. Требуется установленный [Node.js](https://nodejs.org) (при первом запуске `npx` скачает esbuild — нужен интернет).
+Сборщик — `build.js` на Node.js, работает одинаково на Windows, Linux и macOS. Нужен установленный [Node.js](https://nodejs.org) (версия 14+).
 
-**Способы запуска:**
+**Первый запуск** — один раз установить зависимости сборки (esbuild ставится локально, дальше сборка работает офлайн):
 
-```powershell
-# из папки проекта (PowerShell)
-.\build.ps1
-
-# с флагом — только минификация, без пересоздания архива
-.\build.ps1 -SkipZip
-
-# или двойным кликом по файлу
-build.cmd
+```bash
+npm install
 ```
 
-**Что делает скрипт:**
+**Сборка:**
+
+```bash
+node build.js
+```
+
+или через npm-скрипт:
+
+```bash
+npm run build
+```
+
+Без пересоздания архива (только минификация):
+
+```bash
+node build.js --skip-zip
+```
+
+**Что делает сборщик:**
 
 1. `node --check` — проверяет синтаксис `light-gallery.js`, при ошибке сборка останавливается
 2. Минифицирует `light-gallery.js` → `dist/light-gallery.min.js` (esbuild)
 3. Минифицирует `light-gallery.css` → `dist/light-gallery.min.css` (esbuild)
-4. Упаковывает оба минифицированных файла в `dist/light-gallery.zip` (пропускается с флагом `-SkipZip`)
+4. Упаковывает оба минифицированных файла в `dist/light-gallery.zip` — ZIP-архив формируется встроенными средствами Node.js (zlib), внешние утилиты не нужны (пропускается с флагом `--skip-zip`)
 
 Готовый к подключению результат всегда лежит в `dist/light-gallery.zip`.
 
