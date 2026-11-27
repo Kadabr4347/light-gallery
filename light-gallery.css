@@ -21,6 +21,7 @@ html.lg-lock {
   background: var(--lg-bg);
   opacity: 0;
   visibility: hidden;
+  touch-action: pan-y;
   transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
@@ -36,6 +37,7 @@ html.lg-lock {
   align-items: center;
   gap: 14px;
   max-width: 100%;
+  touch-action: pan-y;
 }
 
 .lg-image {
@@ -46,6 +48,8 @@ html.lg-lock {
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
   opacity: 1;
   transform: scale(1);
+  cursor: grab;
+  touch-action: pan-y;
   transition: opacity 0.25s ease, transform 0.25s ease;
   -webkit-user-drag: none;
   user-select: none;
@@ -54,6 +58,11 @@ html.lg-lock {
 .lg-image.lg-loading {
   opacity: 0;
   transform: scale(0.97);
+}
+
+.lg-image.lg-dragging {
+  cursor: grabbing;
+  transition: none;
 }
 
 .lg-caption {

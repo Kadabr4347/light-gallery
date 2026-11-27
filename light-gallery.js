@@ -21,12 +21,17 @@
       this.el = {};
       this.items = [];
       this.index = 0;
-      this.touchX = 0;
-      this.touchY = 0;
+      this.dragId = null;
+      this.dragStartX = 0;
+      this.dragStartY = 0;
+      this.dragDX = 0;
+      this.dragAxis = null;
       this.returnFocus = null;
       this.onKey = this.onKey.bind(this);
-      this.onTouchStart = this.onTouchStart.bind(this);
-      this.onTouchEnd = this.onTouchEnd.bind(this);
+      this.onPointerDown = this.onPointerDown.bind(this);
+      this.onPointerMove = this.onPointerMove.bind(this);
+      this.onPointerUp = this.onPointerUp.bind(this);
+      this.onPointerCancel = this.onPointerCancel.bind(this);
       this.onOverlayClick = this.onOverlayClick.bind(this);
     }
 
@@ -106,8 +111,10 @@
         if (thumb) this.jump(Number(thumb.dataset.index));
       });
       overlay.addEventListener('click', this.onOverlayClick);
-      overlay.addEventListener('touchstart', this.onTouchStart, { passive: true });
-      overlay.addEventListener('touchend', this.onTouchEnd, { passive: true });
+      overlay.addEventListener('pointerdown', this.onPointerDown);
+      overlay.addEventListener('pointermove', this.onPointerMove);
+      overlay.addEventListener('pointerup', this.onPointerUp);
+      overlay.addEventListener('pointercancel', this.onPointerCancel);
     }
 
     render() {
@@ -220,15 +227,60 @@
       if (event.target === this.overlay) this.hide();
     }
 
-    onTouchStart(event) {
-      this.touchX = event.touches[0].clientX;
-      this.touchY = event.touches[0].clientY;
+    onPointerDown(event) {
+      if (this.items.length < 2) return;
+      if (this.dragId !== null) return;
+      if (!event.target.closest('.lg-stage')) return;
+      this.dragId = event.pointerId;
+      this.dragStartX = event.clientX;
+      this.dragStartY = event.clientY;
+      this.dragDX = 0;
+      this.dragAxis = null;
     }
 
-    onTouchEnd(event) {
-      const dx = event.changedTouches[0].clientX - this.touchX;
-      const dy = event.changedTouches[0].clientY - this.touchY;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) this.go(dx < 0 ? 1 : -1);
+    onPointerMove(event) {
+      if (event.pointerId !== this.dragId) return;
+      const dx = event.clientX - this.dragStartX;
+      const dy = event.clientY - this.dragStartY;
+      if (!this.dragAxis) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        this.dragAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        if (this.dragAxis === 'x') {
+          this.el.image.classList.add('lg-dragging');
+          try {
+            this.el.image.setPointerCapture(this.dragId);
+          } catch (error) {}
+        }
+      }
+      if (this.dragAxis !== 'x') return;
+      this.dragDX = dx;
+      this.el.image.style.transform = 'translateX(' + dx + 'px)';
+    }
+
+    onPointerUp(event) {
+      if (event.pointerId !== this.dragId) return;
+      this.dragId = null;
+      if (this.dragAxis !== 'x') {
+        this.dragAxis = null;
+        return;
+      }
+      this.dragAxis = null;
+      const img = this.el.image;
+      img.classList.remove('lg-dragging');
+      img.style.transform = '';
+      const threshold = Math.max(50, window.innerWidth * 0.15);
+      if (Math.abs(this.dragDX) > threshold) this.go(this.dragDX < 0 ? 1 : -1);
+      this.dragDX = 0;
+    }
+
+    onPointerCancel(event) {
+      if (event.pointerId !== this.dragId) return;
+      this.dragId = null;
+      this.dragAxis = null;
+      this.dragDX = 0;
+      const img = this.el.image;
+      img.classList.remove('lg-dragging');
+      img.style.transform = '';
     }
   }
 
