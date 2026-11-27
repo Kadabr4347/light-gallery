@@ -91,6 +91,8 @@ gallery/
 ├── index.html           Демо-страница с инструкцией по подключению
 ├── light-gallery.js     Исходник библиотеки
 ├── light-gallery.css    Исходник стилей
+├── build.ps1            Скрипт сборки (проверка, минификация, архив)
+├── build.cmd            Запуск сборки двойным кликом (Windows)
 ├── dist/
 │   ├── light-gallery.zip       Архив с минифицированными файлами для подключения
 │   ├── light-gallery.min.js    Минифицированный JS
@@ -99,18 +101,31 @@ gallery/
 └── README.md
 ```
 
-## Пересборка минифицированных файлов
+## Пересборка проекта
 
-```bash
-npx esbuild light-gallery.js --minify --outfile=dist/light-gallery.min.js
-npx esbuild light-gallery.css --minify --outfile=dist/light-gallery.min.css
-```
+Сборка выполняется скриптом `build.ps1`. Требуется установленный [Node.js](https://nodejs.org) (при первом запуске `npx` скачает esbuild — нужен интернет).
 
-Затем упаковать архив:
+**Способы запуска:**
 
 ```powershell
-Compress-Archive -Path dist/light-gallery.min.css, dist/light-gallery.min.js -DestinationPath dist/light-gallery.zip -Force
+# из папки проекта (PowerShell)
+.\build.ps1
+
+# с флагом — только минификация, без пересоздания архива
+.\build.ps1 -SkipZip
+
+# или двойным кликом по файлу
+build.cmd
 ```
+
+**Что делает скрипт:**
+
+1. `node --check` — проверяет синтаксис `light-gallery.js`, при ошибке сборка останавливается
+2. Минифицирует `light-gallery.js` → `dist/light-gallery.min.js` (esbuild)
+3. Минифицирует `light-gallery.css` → `dist/light-gallery.min.css` (esbuild)
+4. Упаковывает оба минифицированных файла в `dist/light-gallery.zip` (пропускается с флагом `-SkipZip`)
+
+Готовый к подключению результат всегда лежит в `dist/light-gallery.zip`.
 
 ## Совместимость
 
